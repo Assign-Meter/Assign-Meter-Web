@@ -22,6 +22,7 @@ export default function DownloadButton() {
         store: searchParams.get("store") || "",
         installationType: searchParams.get("installationType") || "",
         status: searchParams.get("status") || "",
+        rejectionRemarks:searchParams.get("rejectionRemarks")||"",
       }).toString();
 
       const res = await fetch(`/api/download?${query}`);
