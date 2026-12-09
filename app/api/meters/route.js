@@ -25,6 +25,7 @@ export async function GET(request) {
     "store",
     "installationType",
     "status",
+    "rejectionRemarks"
   ];
   for (const key of passthroughKeys) {
     const val = searchParams.get(key);
