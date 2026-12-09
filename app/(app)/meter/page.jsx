@@ -75,6 +75,7 @@ export default function Home() {
   const store = searchParams.get("store");
   const installationType = searchParams.get("installationType");
   const status = searchParams.get("status");
+  const rejectionRemarks = searchParams.get("rejectionRemarks");
   const [rows, setRows] = useState([]);
   const [total, setTotal] = useState(0);
   const [totalPages, setTotalPages] = useState(1);
@@ -118,6 +119,7 @@ export default function Home() {
     if (store) query.set("store", store);
     if (installationType) query.set("installationType", installationType);
     if (status) query.set("status", status);
+    if (rejectionRemarks) query.set("rejectionRemarks", rejectionRemarks);
     try {
       const res = await fetch(`/api/meters?${query.toString()}`, {
         method: "GET",
@@ -148,6 +150,7 @@ export default function Home() {
     store,
     installationType,
     status,
+    rejectionRemarks,
   ]);
   useEffect(() => {
     fetchData();

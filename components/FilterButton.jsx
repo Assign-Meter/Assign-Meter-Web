@@ -16,7 +16,8 @@ export default function FilterButton() {
     params.get("meterType") ||
     params.get("store") ||
     params.get("installationType") ||
-    params.get("status");
+    params.get("status") ||
+    params.get("rejectionRemarks");
 
   const [active, setActive] = useState(false);
 
@@ -27,6 +28,9 @@ export default function FilterButton() {
   const [store, setStore] = useState(params.get("store") || "");
   const [installationType, setInstallationType] = useState(
     params.get("installationType") || "",
+  );
+  const [rejectionRemarks, setRejectionRemarks] = useState(
+    params.get("rejectionRemarks") || "",
   );
   const [status, setStatus] = useState(params.get("status") || "");
   const applyFilter = () => {
@@ -44,6 +48,7 @@ export default function FilterButton() {
     setOrDelete("store", store);
     setOrDelete("installationType", installationType);
     setOrDelete("status", status);
+    setOrDelete("rejectionRemarks", rejectionRemarks);
     startTransition(() => router.replace(`?${newParams.toString()}`));
   };
 
@@ -291,6 +296,22 @@ export default function FilterButton() {
                     })}
                   </select>
                 </div>
+              </div>
+              <div className="grid-cols-1 grid mt-2">
+                <label
+                  htmlFor="rejectionRemarks"
+                  className="text-sm font-bold mb-2"
+                >
+                  Rejection remarks
+                </label>
+                <input
+                  id="rejectionRemarks"
+                  className="px-3 py-2 border rounded-lg "
+                  type="text"
+                  onChange={(e) => setRejectionRemarks(e.target.value)}
+                  value={rejectionRemarks}
+                  placeholder="Enter Rejection Remarks"
+                />
               </div>
               <div className="flex gap-2 mt-4">
                 <button
