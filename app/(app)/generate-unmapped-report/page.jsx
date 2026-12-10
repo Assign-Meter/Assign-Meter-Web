@@ -181,7 +181,7 @@ export default function GenerateUnmappedReportPage() {
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `unmapped_report-${date}.csv`;
+      a.download = `unmapped_report-${new Date()}.csv`;
       a.click();
       URL.revokeObjectURL(url);
 
